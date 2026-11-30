@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Online</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="chat-container">
+
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Conversas</h2>
+            </div>
+
+            <div class="conversa">
+                <div class="avatar">#</div>
+                <div class="conversa-info">
+                    <h3>Chat Geral</h3>
+                    <p>Bate-papo ao vivo</p>
+                </div>
+            </div>
+        </aside>
+
+        <main class="chat">
+
+            <header class="chat-header">
+                <div class="avatar">#</div>
+
+                <div class="chat-info">
+                    <h2>Chat Geral</h2>
+                    <p id="status">Conectando...</p>
+                </div>
+
+                <div class="usuario-logado">
+                    <span id="nome-usuario"></span>
+                    <button type="button" id="btn-sair" class="btn-sair">Sair</button>
+                </div>
+            </header>
+
+            <section id="mensagens" class="mensagens">
+                <div class="mensagem-sistema">
+                    Bem-vindo ao Chat Geral!
+                </div>
+            </section>
+
+            <form id="formulario-mensagem" class="campo-mensagem">
+                <input
+                    type="text"
+                    id="mensagem"
+                    placeholder="Envie uma mensagem..."
+                    autocomplete="off"
+                    maxlength="1000"
+                    required
+                >
+
+                <button type="submit">Enviar</button>
+            </form>
+
+        </main>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+
+    <script>
+        const parametros = new URLSearchParams(window.location.search);
+        const nome = parametros.get('nome');
+
+        if (!nome || nome.trim() === '') {
+            window.location.href = 'index.html';
+        }
+
+        const nomeUsuario = document.getElementById('nome-usuario');
+        const statusEl = document.getElementById('status');
+        const mensagens = document.getElementById('mensagens');
+        const formulario = document.getElementById('formulario-mensagem');
+        const campoMensagem = document.getElementById('mensagem');
+        const btnSair = document.getElementById('btn-sair');
+
+        nomeUsuario.textContent = nome;
+
+        // Garante que o botão Sair sempre funcione
+        btnSair.addEventListener('click', () => {
+            if (typeof socket !== 'undefined') {
+                socket.disconnect();
+            }
+            window.location.href = 'index.html';
+        });
+
+        // Verifica se o servidor Node / Socket.io foi carregado corretamente
+        if (typeof io === 'undefined') {
+            statusEl.textContent = 'Erro: abra pelo servidor (http://localhost:3000)';
+            statusEl.style.color = '#fe2c55';
+        } else {
+            const socket = io();
+
+            function adicionarMensagem(dados) {
+                const elemento = document.createElement('div');
+                elemento.classList.add('mensagem');
+
+                if (dados.nome === nome) {
+                    elemento.classList.add('minha-mensagem');
+                } else {
+                    elemento.classList.add('outra-mensagem');
+                }
+
+                const autor = document.createElement('strong');
+                autor.textContent = dados.nome;
+
+                const texto = document.createElement('p');
+                texto.textContent = dados.mensagem;
+
+                const horario = document.createElement('small');
+                horario.textContent = dados.horario || '';
+
+                elemento.appendChild(autor);
+                elemento.appendChild(texto);
+                elemento.appendChild(horario);
+
+                mensagens.appendChild(elemento);
+                mensagens.scrollTop = mensagens.scrollHeight;
+            }
+
+            socket.on('connect', () => {
+                statusEl.textContent = 'Online';
+                statusEl.style.color = '#25f4ee';
+                socket.emit('entrar', nome);
+            });
+
+            socket.on('historico', (historico) => {
+                mensagens.innerHTML = '<div class="mensagem-sistema">Bem-vindo ao Chat Geral!</div>';
+                historico.forEach((dados) => {
+                    adicionarMensagem(dados);
+                });
+            });
+
+            formulario.addEventListener('submit', (event) => {
+                event.preventDefault();
+                const mensagem = campoMensagem.value.trim();
+
+                if (mensagem === '') return;
+
+                socket.emit('chat message', mensagem);
+                campoMensagem.value = '';
+                campoMensagem.focus();
+            });
+
+            socket.on('chat message', (dados) => {
+                adicionarMensagem(dados);
+            });
+
+            socket.on('usuario entrou', (usuario) => {
+                const aviso = document.createElement('div');
+                aviso.classList.add('mensagem-sistema');
+                aviso.textContent = usuario + ' entrou no chat.';
+                mensagens.appendChild(aviso);
+                mensagens.scrollTop = mensagens.scrollHeight;
+            });
+
+            socket.on('usuario saiu', (usuario) => {
+                const aviso = document.createElement('div');
+                aviso.classList.add('mensagem-sistema');
+                aviso.textContent = usuario + ' saiu do chat.';
+                mensagens.appendChild(aviso);
+                mensagens.scrollTop = mensagens.scrollHeight;
+            });
+
+            socket.on('disconnect', () => {
+                statusEl.textContent = 'Desconectado';
+                statusEl.style.color = '#fe2c55';
+            });
+        }
+    </script>
+
+</body>
+</html>

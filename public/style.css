@@ -1,0 +1,489 @@
+/* =========================================================
+   RESET E VARIÁVEIS (IDENTIDADE VISUAL TIKTOK)
+   ========================================================= */
+:root {
+  --tt-bg-black: #000000;
+  --tt-bg-dark: #121212;
+  --tt-bg-elevated: #1e1e1e;
+  --tt-bg-hover: #252525;
+  --tt-cyan: #25f4ee;
+  --tt-pink: #fe2c55;
+  --tt-pink-hover: #e02449;
+  --tt-text-primary: #ffffff;
+  --tt-text-secondary: rgba(255, 255, 255, 0.75);
+  --tt-text-muted: rgba(255, 255, 255, 0.5);
+  --tt-border: rgba(255, 255, 255, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Proxima Nova', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background-color: var(--tt-bg-black);
+  color: var(--tt-text-primary);
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* =========================================================
+   TELA DE LOGIN (index.html)
+   ========================================================= */
+.login-page {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 20% 20%, rgba(37, 244, 238, 0.12), transparent 40%),
+              radial-gradient(circle at 80% 80%, rgba(254, 44, 85, 0.15), transparent 40%),
+              var(--tt-bg-black);
+  padding: 20px;
+}
+
+.login-container {
+  background-color: var(--tt-bg-dark);
+  width: 100%;
+  max-width: 420px;
+  padding: 40px 34px;
+  border-radius: 16px;
+  border: 1px solid var(--tt-border);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+  text-align: center;
+}
+
+.login-container h1 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--tt-text-primary);
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+  /* Efeito glitch característico da logo do TikTok */
+  text-shadow: -2px 0 var(--tt-cyan), 2px 0 var(--tt-pink);
+}
+
+.login-container p {
+  font-size: 0.92rem;
+  color: var(--tt-text-secondary);
+  margin-bottom: 28px;
+}
+
+#login-form {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: 12px;
+}
+
+#login-form label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--tt-text-secondary);
+}
+
+#login-form input {
+  width: 100%;
+  padding: 13px 16px;
+  font-size: 0.95rem;
+  border: 1px solid var(--tt-border);
+  border-radius: 8px;
+  background-color: var(--tt-bg-elevated);
+  color: var(--tt-text-primary);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#login-form input::placeholder {
+  color: var(--tt-text-muted);
+}
+
+#login-form input:focus {
+  outline: none;
+  border-color: var(--tt-cyan);
+  box-shadow: 0 0 0 2px rgba(37, 244, 238, 0.2);
+}
+
+#login-form button {
+  margin-top: 12px;
+  padding: 13px;
+  background-color: var(--tt-pink);
+  color: #ffffff;
+  font-size: 0.96rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+#login-form button:hover {
+  background-color: var(--tt-pink-hover);
+}
+
+#login-form button:active {
+  transform: scale(0.98);
+}
+
+/* =========================================================
+   CONTAINER PRINCIPAL DO CHAT (chat.html)
+   ========================================================= */
+.chat-container {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  max-width: 1500px;
+  margin: 0 auto;
+  background-color: var(--tt-bg-black);
+  border-left: 1px solid var(--tt-border);
+  border-right: 1px solid var(--tt-border);
+}
+
+/* =========================================================
+   BARRA LATERAL ESQUERDA (MENSAGENS / INBOX)
+   ========================================================= */
+.sidebar {
+  width: 330px;
+  min-width: 270px;
+  background-color: var(--tt-bg-dark);
+  border-right: 1px solid var(--tt-border);
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-header {
+  height: 66px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--tt-border);
+  display: flex;
+  align-items: center;
+}
+
+.sidebar-header h2 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--tt-text-primary);
+  letter-spacing: -0.3px;
+}
+
+.conversa {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  background-color: var(--tt-bg-elevated);
+  border-bottom: 1px solid var(--tt-border);
+  cursor: pointer;
+  position: relative;
+  transition: background-color 0.15s ease;
+}
+
+/* Indicador lateral rosa estilo item ativo no TikTok */
+.conversa::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(to bottom, var(--tt-cyan), var(--tt-pink));
+}
+
+.conversa:hover {
+  background-color: var(--tt-bg-hover);
+}
+
+.avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background-color: var(--tt-bg-black);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  user-select: none;
+  /* Borda dupla Ciano + Rosa característica do TikTok */
+  border: 2px solid var(--tt-pink);
+  box-shadow: -2px 0 0 var(--tt-cyan);
+}
+
+.conversa-info {
+  flex: 1;
+  overflow: hidden;
+}
+
+.conversa-info h3 {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--tt-text-primary);
+  margin-bottom: 3px;
+}
+
+.conversa-info p {
+  font-size: 0.82rem;
+  color: var(--tt-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* =========================================================
+   ÁREA PRINCIPAL DO CHAT (DIREITA)
+   ========================================================= */
+.chat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--tt-bg-black);
+}
+
+/* Cabeçalho do Chat */
+.chat-header {
+  height: 66px;
+  padding: 0 22px;
+  background-color: var(--tt-bg-dark);
+  border-bottom: 1px solid var(--tt-border);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.chat-header .avatar {
+  width: 40px;
+  height: 40px;
+  font-size: 0.98rem;
+}
+
+.chat-info {
+  flex: 1;
+}
+
+.chat-info h2 {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--tt-text-primary);
+}
+
+#status {
+  font-size: 0.78rem;
+  color: var(--tt-cyan);
+  font-weight: 600;
+}
+
+.usuario-logado {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#nome-usuario {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--tt-text-primary);
+  background-color: var(--tt-bg-elevated);
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--tt-border);
+}
+
+#nome-usuario::before {
+  content: "@";
+  color: var(--tt-cyan);
+  margin-right: 1px;
+}
+
+.btn-sair {
+  background-color: transparent;
+  color: var(--tt-pink);
+  border: 1px solid var(--tt-pink);
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-sair:hover {
+  background-color: var(--tt-pink);
+  color: #ffffff;
+}
+
+/* =========================================================
+   ÁREA DE MENSAGENS E BALÕES (DM TIKTOK)
+   ========================================================= */
+.mensagens {
+  flex: 1;
+  padding: 22px 5%;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background-color: var(--tt-bg-black);
+}
+
+.mensagens::-webkit-scrollbar {
+  width: 6px;
+}
+
+.mensagens::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.18);
+  border-radius: 3px;
+}
+
+/* Avisos de sistema (entrou/saiu/boas-vindas) */
+.mensagem-sistema {
+  align-self: center;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--tt-text-muted);
+  font-size: 0.78rem;
+  padding: 5px 14px;
+  border-radius: 20px;
+  margin: 6px 0;
+  text-align: center;
+}
+
+/* Balões de Mensagem estilo TikTok Direct */
+.mensagem {
+  max-width: 65%;
+  min-width: 100px;
+  padding: 10px 15px 8px;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  word-wrap: break-word;
+  animation: slideUp 0.16s ease-out;
+}
+
+/* Mensagem de outros colaboradores (Esquerda - Cinza escuro TikTok) */
+.outra-mensagem {
+  align-self: flex-start;
+  background-color: var(--tt-bg-elevated);
+  border: 1px solid var(--tt-border);
+  border-bottom-left-radius: 4px;
+}
+
+.outra-mensagem strong {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--tt-cyan);
+  margin-bottom: 3px;
+}
+
+.outra-mensagem strong::before {
+  content: "@";
+}
+
+/* Minha mensagem (Direita - Destaque Rosa/Ciano escuro estilo DM TikTok) */
+.minha-mensagem {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #fe2c55 0%, #d91b42 100%);
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+}
+
+.minha-mensagem strong {
+  display: none;
+}
+
+.mensagem p {
+  font-size: 0.94rem;
+  line-height: 1.4;
+  color: #ffffff;
+}
+
+.mensagem small {
+  align-self: flex-end;
+  font-size: 0.68rem;
+  color: rgba(255, 255, 255, 0.65);
+  margin-top: 4px;
+}
+
+/* =========================================================
+   CAMPO DE DIGITAÇÃO (RODAPÉ DO CHAT)
+   ========================================================= */
+.campo-mensagem {
+  min-height: 68px;
+  padding: 12px 20px;
+  background-color: var(--tt-bg-dark);
+  border-top: 1px solid var(--tt-border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.campo-mensagem input {
+  flex: 1;
+  padding: 12px 18px;
+  border: 1px solid var(--tt-border);
+  border-radius: 24px;
+  background-color: var(--tt-bg-elevated);
+  color: var(--tt-text-primary);
+  font-size: 0.94rem;
+  transition: border-color 0.2s ease;
+}
+
+.campo-mensagem input::placeholder {
+  color: var(--tt-text-muted);
+}
+
+.campo-mensagem input:focus {
+  outline: none;
+  border-color: var(--tt-cyan);
+}
+
+.campo-mensagem button {
+  padding: 11px 22px;
+  background-color: var(--tt-pink);
+  color: #ffffff;
+  border: none;
+  border-radius: 24px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.campo-mensagem button:hover {
+  background-color: var(--tt-pink-hover);
+}
+
+.campo-mensagem button:active {
+  transform: scale(0.97);
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+   RESPONSIVIDADE
+   ========================================================= */
+@media (max-width: 768px) {
+  .sidebar {
+    display: none;
+  }
+
+  .mensagens {
+    padding: 16px 4%;
+  }
+
+  .mensagem {
+    max-width: 82%;
+  }
+
+  #nome-usuario {
+    display: none;
+  }
+}
